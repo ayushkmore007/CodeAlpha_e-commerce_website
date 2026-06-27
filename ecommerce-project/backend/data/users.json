@@ -1,0 +1,18 @@
+[
+  {
+    "id": "usr_gguxvvztb",
+    "name": "Demo Admin",
+    "email": "admin@example.com",
+    "password": "$2a$10$5a3GHiOJdyQEHm21p7exFeWvMOVM1SZwE.VhtkCy.rZhCwFLfklQq",
+    "isAdmin": true,
+    "createdAt": "2026-06-24T05:22:46.279Z"
+  },
+  {
+    "id": "usr_n59pa8oim",
+    "name": "Demo User",
+    "email": "user@example.com",
+    "password": "$2a$10$.NycClVhDVR3NBSXE6XmzOpXaiwMZuooE2/7uDhXCmAHsbhZTTt9y",
+    "isAdmin": false,
+    "createdAt": "2026-06-24T05:22:46.281Z"
+  }
+]

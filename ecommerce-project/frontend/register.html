@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexShop | Create Account</title>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- DYNAMIC TOAST CONTAINER -->
+  <div class="notification-container" id="notification-container"></div>
+
+  <!-- NAVIGATION HEADER -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Apex<span class="gradient-text">Shop</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html?category=electronics">Electronics</a>
+        <a href="index.html?category=fashion">Fashion</a>
+        <a href="index.html?category=sports">Sports</a>
+        <a href="index.html?category=home%20%26%20living">Home & Living</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="nav-btn" title="Toggle Mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <a href="cart.html" class="nav-btn cart-icon-container" title="View Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cart-count-badge">0</span>
+        </a>
+
+        <div class="auth-nav" id="auth-nav-container">
+          <a href="login.html" class="btn btn-outline">Login</a>
+          <a href="register.html" class="btn btn-primary active">Sign Up</a>
+        </div>
+
+        <button class="nav-btn menu-toggle" id="menu-mobile-open" title="Open Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SIDEBAR DRAWER -->
+  <div class="menu-overlay" id="mobile-menu-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu-drawer">
+    <div class="mobile-menu-header">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Apex<span class="gradient-text">Shop</span></span>
+      </a>
+      <button class="nav-btn" id="menu-mobile-close" title="Close Menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    
+    <nav class="mobile-nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html?category=electronics">Electronics</a>
+      <a href="index.html?category=fashion">Fashion</a>
+      <a href="index.html?category=sports">Sports</a>
+      <a href="index.html?category=home%20%26%20living">Home & Living</a>
+      <hr style="border: 0; border-top: 1px solid var(--border); margin: 10px 0;">
+      <div id="mobile-auth-links" style="display: flex; flex-direction: column; gap: 12px;"></div>
+    </nav>
+  </div>
+
+  <!-- AUTH MAIN CONTENT -->
+  <main class="auth-page">
+    <div class="auth-card">
+      <h2>Create Account</h2>
+      <p class="auth-subtitle">Already have an account? <a href="login.html">Sign in here</a></p>
+
+      <form id="auth-register-form">
+        <div class="form-group">
+          <label for="register-name-input">Full Name</label>
+          <input type="text" id="register-name-input" class="form-control" placeholder="John Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label for="register-email-input">Email Address</label>
+          <input type="email" id="register-email-input" class="form-control" placeholder="name@example.com" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="register-password-input">Password</label>
+          <input type="password" id="register-password-input" class="form-control" placeholder="••••••••" required>
+          
+          <!-- PASSWORD COMPLEXITY TRACKER (Security) -->
+          <div class="password-requirements">
+            <div class="requirement-item" id="req-length">
+              <i class="fa-solid fa-circle-notch"></i> At least 8 characters
+            </div>
+            <div class="requirement-item" id="req-uppercase">
+              <i class="fa-solid fa-circle-notch"></i> At least 1 uppercase letter (A-Z)
+            </div>
+            <div class="requirement-item" id="req-number">
+              <i class="fa-solid fa-circle-notch"></i> At least 1 number (0-9)
+            </div>
+            <div class="requirement-item" id="req-special">
+              <i class="fa-solid fa-circle-notch"></i> At least 1 special character (@$!%*?&amp;)
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="register-confirm-password-input">Confirm Password</label>
+          <input type="password" id="register-confirm-password-input" class="form-control" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="register-submit-btn" style="width: 100%; height: 48px; margin-top: 10px;">
+          <span id="register-btn-text">Create Account</span>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-bottom" style="border: none; text-align: center;">
+      <p>&copy; 2026 ApexShop. Built as a mock full-stack e-commerce project for internship evaluation.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

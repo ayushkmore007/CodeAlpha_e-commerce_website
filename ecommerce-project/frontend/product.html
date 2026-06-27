@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexShop | Product Details</title>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="notification-container" id="notification-container"></div>
+
+  <!-- NAVIGATION HEADER -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Apex<span class="gradient-text">Shop</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html?category=electronics">Electronics</a>
+        <a href="index.html?category=fashion">Fashion</a>
+        <a href="index.html?category=sports">Sports</a>
+        <a href="index.html?category=home%20%26%20living">Home & Living</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="nav-btn" title="Toggle Mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <a href="cart.html" class="nav-btn cart-icon-container" title="View Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cart-count-badge">0</span>
+        </a>
+
+        <a href="admin.html" id="admin-panel-link" class="nav-btn" title="Admin Dashboard" style="display: none;">
+          <i class="fa-solid fa-chart-line"></i>
+        </a>
+
+        <div class="auth-nav" id="auth-nav-container">
+          <a href="login.html" class="btn btn-outline">Login</a>
+          <a href="register.html" class="btn btn-primary">Sign Up</a>
+        </div>
+
+        <button class="nav-btn menu-toggle" id="menu-mobile-open" title="Open Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SIDEBAR DRAWER -->
+  <div class="menu-overlay" id="mobile-menu-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu-drawer">
+    <div class="mobile-menu-header">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Apex<span class="gradient-text">Shop</span></span>
+      </a>
+      <button class="nav-btn" id="menu-mobile-close" title="Close Menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    
+    <nav class="mobile-nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html?category=electronics">Electronics</a>
+      <a href="index.html?category=fashion">Fashion</a>
+      <a href="index.html?category=sports">Sports</a>
+      <a href="index.html?category=home%20%26%20living">Home & Living</a>
+      <hr style="border: 0; border-top: 1px solid var(--border); margin: 10px 0;">
+      <div id="mobile-auth-links" style="display: flex; flex-direction: column; gap: 12px;"></div>
+    </nav>
+  </div>
+
+  <!-- MAIN PRODUCT DETAILS AREA -->
+  <main class="container" style="flex: 1; padding: 40px 0;">
+    <!-- Breadcrumb back link -->
+    <a href="index.html" style="font-weight: 600; color: var(--primary); display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px;">
+      <i class="fa-solid fa-arrow-left-long"></i> Back to Catalog
+    </a>
+
+    <!-- Detail View Grid (Populated dynamically) -->
+    <div id="product-details-container">
+      <div class="page-loader">
+        <div class="spinner"></div>
+        <p>Fetching product details...</p>
+      </div>
+    </div>
+
+    <!-- REVIEWS SECTION -->
+    <section class="reviews-container">
+      <div class="reviews-header">
+        <h2>Customer Reviews</h2>
+        <div class="product-rating" id="detail-avg-rating" style="font-size: 1.1rem; margin-bottom: 0;">
+          <!-- Loaded dynamically -->
+        </div>
+      </div>
+
+      <!-- Customer Reviews List -->
+      <div class="review-list" id="reviews-list-container">
+        <p style="color: var(--text-muted);">No reviews written for this product yet.</p>
+      </div>
+
+      <!-- Write Review Form (Only displayed if user is logged in) -->
+      <div class="add-review-panel" id="add-review-panel-form" style="display: none;">
+        <h3>Write a Customer Review</h3>
+        <form id="submit-review-form">
+          <div class="form-group">
+            <label for="review-rating-select">Rating Stars</label>
+            <select id="review-rating-select" class="form-control" required>
+              <option value="5">5 Stars - Exceptional</option>
+              <option value="4">4 Stars - Very Good</option>
+              <option value="3">3 Stars - Good / Average</option>
+              <option value="2">2 Stars - Disappointed</option>
+              <option value="1">1 Star - Unsatisfactory</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="review-comment-textarea">Your Review / Review Comment</label>
+            <textarea id="review-comment-textarea" class="form-control" rows="4" placeholder="Share your experience with this product..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="submit-review-btn">
+            <span>Submit Review</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Login Alert message (If not logged in) -->
+      <div id="login-to-review-alert" class="add-review-panel" style="text-align: center; padding: 30px;">
+        <i class="fa-solid fa-lock" style="font-size: 2rem; color: var(--border); margin-bottom: 15px;"></i>
+        <h3>Want to write a review?</h3>
+        <p style="color: var(--text-muted); margin-bottom: 15px;">Please login to your account to share your feedback about this product.</p>
+        <a href="login.html" class="btn btn-outline">Login to Review</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3>Apex<span class="gradient-text">Shop</span></h3>
+        <p>Premium workspace and lifestyle gear curated specifically for remote workers, designers, and tech enthusiasts.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Catalog</h4>
+        <ul>
+          <li><a href="index.html?category=electronics">Electronics</a></li>
+          <li><a href="index.html?category=fashion">Fashion</a></li>
+          <li><a href="index.html?category=sports">Sports</a></li>
+          <li><a href="index.html?category=home%20%26%20living">Home & Living</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQ & Help Center</a></li>
+          <li><a href="#">Shipping & Deliveries</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Internship Info</h4>
+        <ul>
+          <li><strong>Role:</strong> Full-Stack Developer</li>
+          <li><strong>Project:</strong> E-Commerce Demo</li>
+          <li><strong>Backend:</strong> Node.js / Express</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 ApexShop. Built as a mock full-stack e-commerce project for internship evaluation.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

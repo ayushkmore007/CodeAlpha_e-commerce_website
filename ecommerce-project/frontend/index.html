@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexShop | Premium Tech & Lifestyle Gear</title>
+  <!-- SEO Tags -->
+  <meta name="description" content="Discover premium tech, fashion, lifestyle and home gear at ApexShop. Elevate your catalog experience with instant checkouts and modern designs.">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Style Rules -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- DYNAMIC TOAST CONTAINER -->
+  <div class="notification-container" id="notification-container"></div>
+
+  <!-- NAVIGATION HEADER -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Apex<span class="gradient-text">Shop</span></span>
+      </a>
+
+      <!-- Desktop Nav Navigation links -->
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="index.html?category=electronics">Electronics</a>
+        <a href="index.html?category=fashion">Fashion</a>
+        <a href="index.html?category=sports">Sports</a>
+        <a href="index.html?category=home%20%26%20living">Home & Living</a>
+      </nav>
+
+      <!-- Nav Bar Action Buttons -->
+      <div class="nav-actions">
+        <!-- Theme Toggle button -->
+        <button id="theme-toggle-btn" class="nav-btn" title="Toggle Dark/Light Mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- Shopping Cart Badge -->
+        <a href="cart.html" class="nav-btn cart-icon-container" title="View Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cart-count-badge">0</span>
+        </a>
+
+        <!-- Admin Access Node (Shown dynamically) -->
+        <a href="admin.html" id="admin-panel-link" class="nav-btn" title="Admin Dashboard" style="display: none;">
+          <i class="fa-solid fa-chart-line"></i>
+        </a>
+
+        <!-- User Accounts Section -->
+        <div class="auth-nav" id="auth-nav-container">
+          <!-- Populated dynamically via script.js (either Log In / Register or Log Out) -->
+          <a href="login.html" class="btn btn-outline">Login</a>
+          <a href="register.html" class="btn btn-primary">Sign Up</a>
+        </div>
+
+        <!-- Mobile Drawer Toggle Button -->
+        <button class="nav-btn menu-toggle" id="menu-mobile-open" title="Open Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SIDEBAR DRAWER -->
+  <div class="menu-overlay" id="mobile-menu-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu-drawer">
+    <div class="mobile-menu-header">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Apex<span class="gradient-text">Shop</span></span>
+      </a>
+      <button class="nav-btn" id="menu-mobile-close" title="Close Menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    
+    <nav class="mobile-nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="index.html?category=electronics">Electronics</a>
+      <a href="index.html?category=fashion">Fashion</a>
+      <a href="index.html?category=sports">Sports</a>
+      <a href="index.html?category=home%20%26%20living">Home & Living</a>
+      <hr style="border: 0; border-top: 1px solid var(--border); margin: 10px 0;">
+      <div id="mobile-auth-links" style="display: flex; flex-direction: column; gap: 12px;">
+        <!-- Filled dynamically -->
+      </div>
+    </nav>
+  </div>
+
+  <!-- HERO PROMO SECTION -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1>Unleash Next Gen <span class="gradient-text">Gear & Lifestyle</span></h1>
+        <p>Step into the future with curated electronics, activewear, and home innovations engineered for exceptional performance and timeless design.</p>
+        <div class="hero-buttons">
+          <a href="#catalog" class="btn btn-primary">Explore Products <i class="fa-solid fa-arrow-down"></i></a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <!-- Render high quality Unsplash promotional workspace setup image -->
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700&auto=format&fit=crop&q=80" alt="Apex Premium Workspace Setup">
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG SECTION -->
+  <section class="catalog-section" id="catalog">
+    <div class="container">
+      
+      <div class="section-header">
+        <div class="section-title">
+          <h2>Discover Our Catalog</h2>
+          <p>Hand-picked collection of premium gear for your everyday workspace and home lifestyle.</p>
+        </div>
+      </div>
+
+      <!-- FILTER CONTROLS BAR -->
+      <div class="filter-bar">
+        <div class="categories-tabs" id="categories-tabs-container">
+          <button class="category-tab active" data-category="All">All Categories</button>
+          <button class="category-tab" data-category="Electronics">Electronics</button>
+          <button class="category-tab" data-category="Fashion">Fashion</button>
+          <button class="category-tab" data-category="Sports">Sports</button>
+          <button class="category-tab" data-category="Home & Living">Home & Living</button>
+        </div>
+        
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="catalog-search-input" placeholder="Search products...">
+        </div>
+      </div>
+
+      <!-- PRODUCTS CONTAINER -->
+      <div class="products-grid" id="products-grid-container">
+        
+        <!-- SKELETON SHIMMER SHOWN DURING INITIAL DATA FETCH -->
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-line title"></div>
+          <div class="skeleton-line category"></div>
+          <div class="skeleton-line price"></div>
+          <div class="skeleton-line button"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-line title"></div>
+          <div class="skeleton-line category"></div>
+          <div class="skeleton-line price"></div>
+          <div class="skeleton-line button"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-line title"></div>
+          <div class="skeleton-line category"></div>
+          <div class="skeleton-line price"></div>
+          <div class="skeleton-line button"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-line title"></div>
+          <div class="skeleton-line category"></div>
+          <div class="skeleton-line price"></div>
+          <div class="skeleton-line button"></div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3>Apex<span class="gradient-text">Shop</span></h3>
+        <p>Premium workspace and lifestyle gear curated specifically for remote workers, designers, and tech enthusiasts.</p>
+        <div style="display: flex; gap: 15px; font-size: 1.2rem; margin-top: 10px;">
+          <a href="#" class="nav-btn"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="nav-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="nav-btn"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" class="nav-btn"><i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Catalog</h4>
+        <ul>
+          <li><a href="index.html?category=electronics">Electronics</a></li>
+          <li><a href="index.html?category=fashion">Fashion</a></li>
+          <li><a href="index.html?category=sports">Sports</a></li>
+          <li><a href="index.html?category=home%20%26%20living">Home & Living</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQ & Help Center</a></li>
+          <li><a href="#">Shipping & Deliveries</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Internship Info</h4>
+        <ul>
+          <li><strong>Role:</strong> Full-Stack Developer</li>
+          <li><strong>Project:</strong> E-Commerce Demo</li>
+          <li><strong>Backend:</strong> Node.js / Express</li>
+          <li><strong>Database:</strong> MongoDB / Local File JSON</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 ApexShop. Built as a mock full-stack e-commerce project for internship evaluation.</p>
+      <div style="display: flex; gap: 20px;">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core Javascript code -->
+  <script src="script.js" defer></script>
+</body>
+</html>

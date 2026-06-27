@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexShop | Admin Dashboard</title>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- SECURITY SCRIPT: BLOCK NON-ADMIN ACCESS BEFORE RENDERING BODY -->
+  <script>
+    (function() {
+      const user = JSON.parse(localStorage.getItem('apex_user') || 'null');
+      const token = localStorage.getItem('apex_token');
+      if (!token || !user || !user.isAdmin) {
+        // Not authorized, redirect to login page
+        window.location.replace('login.html?redirect=admin.html');
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="notification-container" id="notification-container"></div>
+
+  <!-- NAVIGATION HEADER -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Apex<span class="gradient-text">Shop</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html?category=electronics">Electronics</a>
+        <a href="index.html?category=fashion">Fashion</a>
+        <a href="index.html?category=sports">Sports</a>
+        <a href="index.html?category=home%20%26%20living">Home & Living</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="nav-btn" title="Toggle Mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <a href="cart.html" class="nav-btn cart-icon-container" title="View Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cart-count-badge">0</span>
+        </a>
+
+        <a href="admin.html" id="admin-panel-link" class="nav-btn active" title="Admin Dashboard">
+          <i class="fa-solid fa-chart-line"></i>
+        </a>
+
+        <div class="auth-nav" id="auth-nav-container">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <button class="nav-btn menu-toggle" id="menu-mobile-open" title="Open Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SIDEBAR DRAWER -->
+  <div class="menu-overlay" id="mobile-menu-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu-drawer">
+    <div class="mobile-menu-header">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Apex<span class="gradient-text">Shop</span></span>
+      </a>
+      <button class="nav-btn" id="menu-mobile-close" title="Close Menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    
+    <nav class="mobile-nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html?category=electronics">Electronics</a>
+      <a href="index.html?category=fashion">Fashion</a>
+      <a href="index.html?category=sports">Sports</a>
+      <a href="index.html?category=home%20%26%20living">Home & Living</a>
+      <hr style="border: 0; border-top: 1px solid var(--border); margin: 10px 0;">
+      <div id="mobile-auth-links" style="display: flex; flex-direction: column; gap: 12px;"></div>
+    </nav>
+  </div>
+
+  <!-- ADMIN WORKSPACE LAYOUT -->
+  <main class="container" style="flex: 1; padding: 40px 0;">
+    <div class="section-title" style="margin-bottom: 20px;">
+      <h2>Administrator Control Center</h2>
+      <p>Manage product catalog inventory, track checkout orders, and view registered user profiles.</p>
+    </div>
+
+    <div class="admin-layout">
+      <!-- Sidebar Navigation tabs -->
+      <aside class="admin-sidebar">
+        <button class="admin-tab-btn active" id="btn-tab-products">
+          <i class="fa-solid fa-box"></i> Products Catalog
+        </button>
+        <button class="admin-tab-btn" id="btn-tab-orders">
+          <i class="fa-solid fa-receipt"></i> Customer Orders
+        </button>
+        <button class="admin-tab-btn" id="btn-tab-users">
+          <i class="fa-solid fa-users"></i> User Accounts
+        </button>
+      </aside>
+
+      <!-- Main Admin Card Content -->
+      <div class="admin-content-card">
+        
+        <!-- SECTION 1: PRODUCTS MANAGEMENT -->
+        <section class="admin-section show" id="sec-admin-products">
+          <div class="admin-header-row">
+            <h3>Product Catalog</h3>
+            <button class="btn btn-primary btn-sm" id="admin-add-product-btn">
+              <i class="fa-solid fa-plus"></i> Add New Product
+            </button>
+          </div>
+          <div class="table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Rating</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-table-body">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 2: ORDERS MANAGEMENT -->
+        <section class="admin-section" id="sec-admin-orders">
+          <div class="admin-header-row">
+            <h3>Customer Orders</h3>
+          </div>
+          <div class="table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Payment</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-table-body">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 3: USERS MANAGEMENT -->
+        <section class="admin-section" id="sec-admin-users">
+          <div class="admin-header-row">
+            <h3>User Accounts</h3>
+          </div>
+          <div class="table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>User ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Registered</th>
+                  <th>Role</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-table-body">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ADD / EDIT PRODUCT MODAL DIALOG -->
+  <div class="modal" id="admin-product-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="admin-modal-close" title="Close Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 id="admin-modal-title">Add New Catalog Product</h3>
+      
+      <form id="admin-product-form">
+        <!-- Hidden input for Product ID (used in Edit Mode) -->
+        <input type="hidden" id="form-product-id">
+
+        <div class="form-group">
+          <label for="form-product-name">Product Name</label>
+          <input type="text" id="form-product-name" class="form-control" placeholder="Aether Pro Headphones" required>
+        </div>
+
+        <div class="form-group">
+          <label for="form-product-desc">Description</label>
+          <textarea id="form-product-desc" class="form-control" rows="3" placeholder="Explain the key details..." required></textarea>
+        </div>
+
+        <div class="card-row-3" style="grid-template-columns: 1fr 1fr;">
+          <div class="form-group">
+            <label for="form-product-price">Price ($)</label>
+            <input type="number" id="form-product-price" class="form-control" placeholder="199.99" step="0.01" min="0" required>
+          </div>
+          <div class="form-group">
+            <label for="form-product-stock">Stock Quantity</label>
+            <input type="number" id="form-product-stock" class="form-control" placeholder="15" min="0" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="form-product-category">Category</label>
+          <select id="form-product-category" class="form-control" required>
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Sports">Sports</option>
+            <option value="Home & Living">Home & Living</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="form-product-image">Image URL</label>
+          <input type="url" id="form-product-image" class="form-control" placeholder="https://images.unsplash.com/...">
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Leave blank to use a default placeholder image.</p>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; height: 48px; margin-top: 10px;">
+          <span id="form-submit-btn-text">Save Product</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-bottom" style="border: none; text-align: center;">
+      <p>&copy; 2026 ApexShop. Built as a mock full-stack e-commerce project for internship evaluation.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

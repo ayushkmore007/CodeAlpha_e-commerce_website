@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexShop | Shopping Cart</title>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="notification-container" id="notification-container"></div>
+
+  <!-- NAVIGATION HEADER -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Apex<span class="gradient-text">Shop</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html?category=electronics">Electronics</a>
+        <a href="index.html?category=fashion">Fashion</a>
+        <a href="index.html?category=sports">Sports</a>
+        <a href="index.html?category=home%20%26%20living">Home & Living</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="nav-btn" title="Toggle Mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <a href="cart.html" class="nav-btn cart-icon-container active" title="View Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cart-count-badge">0</span>
+        </a>
+
+        <a href="admin.html" id="admin-panel-link" class="nav-btn" title="Admin Dashboard" style="display: none;">
+          <i class="fa-solid fa-chart-line"></i>
+        </a>
+
+        <div class="auth-nav" id="auth-nav-container">
+          <a href="login.html" class="btn btn-outline">Login</a>
+          <a href="register.html" class="btn btn-primary">Sign Up</a>
+        </div>
+
+        <button class="nav-btn menu-toggle" id="menu-mobile-open" title="Open Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SIDEBAR DRAWER -->
+  <div class="menu-overlay" id="mobile-menu-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu-drawer">
+    <div class="mobile-menu-header">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Apex<span class="gradient-text">Shop</span></span>
+      </a>
+      <button class="nav-btn" id="menu-mobile-close" title="Close Menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    
+    <nav class="mobile-nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html?category=electronics">Electronics</a>
+      <a href="index.html?category=fashion">Fashion</a>
+      <a href="index.html?category=sports">Sports</a>
+      <a href="index.html?category=home%20%26%20living">Home & Living</a>
+      <hr style="border: 0; border-top: 1px solid var(--border); margin: 10px 0;">
+      <div id="mobile-auth-links" style="display: flex; flex-direction: column; gap: 12px;"></div>
+    </nav>
+  </div>
+
+  <!-- MAIN CART WORKSPACE -->
+  <main class="container" style="flex: 1; padding: 40px 0;">
+    <h2>Shopping Cart</h2>
+
+    <div class="cart-layout" id="cart-page-layout">
+      <!-- Left side: Cart Items List -->
+      <div class="cart-items-container" id="cart-items-list-container">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Right side: Summary panel -->
+      <div class="cart-summary" id="cart-summary-card">
+        <h3>Order Summary</h3>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal-val">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping (Mock)</span>
+          <span id="cart-shipping-val">Free</span>
+        </div>
+        <div class="summary-row">
+          <span>Estimated Taxes (8%)</span>
+          <span id="cart-tax-val">$0.00</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total Amount</span>
+          <span id="cart-total-val">$0.00</span>
+        </div>
+        
+        <!-- Checkout Actions -->
+        <button class="btn btn-primary" id="proceed-checkout-btn" style="width: 100%; margin-top: 10px;">
+          Proceed to Checkout
+        </button>
+        <a href="index.html" class="btn btn-secondary" style="width: 100%; text-align: center;">
+          Continue Shopping
+        </a>
+      </div>
+
+      <!-- EXPANDABLE CHECKOUT FORM (Triggered by proceed checkout button) -->
+      <div class="checkout-section" id="checkout-checkout-panel">
+        <h2>Checkout Details</h2>
+        <form id="checkout-order-form">
+          <div class="checkout-grid">
+            
+            <!-- Left Panel: Delivery Information -->
+            <div class="checkout-delivery-panel">
+              <h3 style="margin-bottom: 15px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">1. Shipping Address</h3>
+              
+              <div class="form-group">
+                <label for="shipping-address-input">Street Address</label>
+                <input type="text" id="shipping-address-input" class="form-control" placeholder="123 Main St, Apt 4B" required>
+              </div>
+              
+              <div class="card-row-3" style="grid-template-columns: 2fr 1fr 1fr;">
+                <div class="form-group">
+                  <label for="shipping-city-input">City</label>
+                  <input type="text" id="shipping-city-input" class="form-control" placeholder="New York" required>
+                </div>
+                <div class="form-group">
+                  <label for="shipping-zip-input">Postal Code</label>
+                  <input type="text" id="shipping-zip-input" class="form-control" placeholder="10001" required>
+                </div>
+                <div class="form-group">
+                  <label for="shipping-country-input">Country</label>
+                  <input type="text" id="shipping-country-input" class="form-control" placeholder="United States" required>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel: Payment Mode Configuration -->
+            <div class="checkout-payment-panel">
+              <h3 style="margin-bottom: 15px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">2. Payment Method</h3>
+              
+              <div class="payment-options">
+                <!-- COD Option -->
+                <label class="payment-radio active" id="label-method-cod">
+                  <input type="radio" name="payment-method-radio" value="COD" checked>
+                  <div style="display: flex; flex-direction: column;">
+                    <span class="payment-radio-title">Cash on Delivery (COD)</span>
+                    <span class="payment-radio-desc">Pay with cash when the courier delivers order items.</span>
+                  </div>
+                </label>
+                
+                <!-- Credit Card Simulation Option -->
+                <label class="payment-radio" id="label-method-card">
+                  <input type="radio" name="payment-method-radio" value="Card">
+                  <div style="display: flex; flex-direction: column;">
+                    <span class="payment-radio-title">Simulated Card Payment</span>
+                    <span class="payment-radio-desc">Verify checkout with mock credit/debit card entries.</span>
+                  </div>
+                </label>
+              </div>
+
+              <!-- MOCK CARD INPUTS -->
+              <div class="card-details-form" id="card-details-form-fields">
+                <div class="form-group">
+                  <label for="mock-card-number">Card Number</label>
+                  <input type="text" id="mock-card-number" class="form-control" placeholder="4111 2222 3333 4444" pattern="[0-9 ]{13,19}">
+                </div>
+                <div class="card-row-3" style="grid-template-columns: 2fr 1fr;">
+                  <div class="form-group">
+                    <label for="mock-card-expiry">Expiry Date</label>
+                    <input type="text" id="mock-card-expiry" class="form-control" placeholder="MM/YY">
+                  </div>
+                  <div class="form-group">
+                    <label for="mock-card-cvv">CVV</label>
+                    <input type="password" id="mock-card-cvv" class="form-control" placeholder="123" maxlength="3">
+                  </div>
+                </div>
+                <p style="font-size: 0.75rem; color: var(--text-muted); text-align: center;"><i class="fa-solid fa-lock"></i> Simulated bank sandbox. Enter any mock values.</p>
+              </div>
+
+              <!-- Order checkout button -->
+              <button type="submit" class="btn btn-primary" id="place-order-submit-btn" style="width: 100%; margin-top: 25px; height: 50px;">
+                <span id="place-order-btn-text">Place Order</span>
+              </button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3>Apex<span class="gradient-text">Shop</span></h3>
+        <p>Premium workspace and lifestyle gear curated specifically for remote workers, designers, and tech enthusiasts.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Catalog</h4>
+        <ul>
+          <li><a href="index.html?category=electronics">Electronics</a></li>
+          <li><a href="index.html?category=fashion">Fashion</a></li>
+          <li><a href="index.html?category=sports">Sports</a></li>
+          <li><a href="index.html?category=home%20%26%20living">Home & Living</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQ & Help Center</a></li>
+          <li><a href="#">Shipping & Deliveries</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Internship Info</h4>
+        <ul>
+          <li><strong>Role:</strong> Full-Stack Developer</li>
+          <li><strong>Project:</strong> E-Commerce Demo</li>
+          <li><strong>Backend:</strong> Node.js / Express</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 ApexShop. Built as a mock full-stack e-commerce project for internship evaluation.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

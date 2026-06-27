@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexShop | Order Placed Successfully</title>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVIGATION HEADER -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Apex<span class="gradient-text">Shop</span></span>
+      </a>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="nav-btn" title="Toggle Mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <a href="cart.html" class="nav-btn cart-icon-container" title="View Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cart-count-badge">0</span>
+        </a>
+
+        <a href="admin.html" id="admin-panel-link" class="nav-btn" title="Admin Dashboard" style="display: none;">
+          <i class="fa-solid fa-chart-line"></i>
+        </a>
+
+        <div class="auth-nav" id="auth-nav-container">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SUCCESS CONTENT WORKSPACE -->
+  <main class="success-page">
+    <div class="success-card">
+      <div class="success-icon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h2>Order Placed Successfully!</h2>
+      <p>Thank you for your purchase. We have received your order and are processing it for shipment. A mock invoice details sheet is rendered below.</p>
+      
+      <!-- Dynamic Order Invoice details -->
+      <div class="success-details" id="success-invoice-details">
+        <div>
+          <span style="color: var(--text-muted);">Order Number:</span>
+          <span style="font-weight: 700;" id="invoice-order-id">ORD-12345678</span>
+        </div>
+        <div>
+          <span style="color: var(--text-muted);">Payment Option:</span>
+          <span style="font-weight: 700;" id="invoice-payment-method">Cash on Delivery</span>
+        </div>
+        <div>
+          <span style="color: var(--text-muted);">Delivery Destination:</span>
+          <span style="font-weight: 700;" id="invoice-shipping-address">123 Street, New York, US</span>
+        </div>
+        <div class="total">
+          <span>Amount Paid:</span>
+          <span id="invoice-total-amount">$0.00</span>
+        </div>
+      </div>
+
+      <div class="success-buttons">
+        <a href="index.html" class="btn btn-primary">Continue Shopping</a>
+        <!-- We can link to checkout page or order tracking if desired -->
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-bottom" style="border: none; text-align: center;">
+      <p>&copy; 2026 ApexShop. Built as a mock full-stack e-commerce project for internship evaluation.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
